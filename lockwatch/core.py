@@ -86,11 +86,14 @@ class LockwatchSession:
         if self.target.extra_form_fields:
             data.update(self.target.extra_form_fields)
 
+        is_get = self.target.method.upper() == "GET"
+
         start = time.perf_counter()
         response = self.session.request(
             self.target.method,
             self.target.url,
-            data=data,
+            params=data if is_get else None,
+            data=None if is_get else data,
             timeout=self.target.timeout_s,
             allow_redirects=True,
         )
