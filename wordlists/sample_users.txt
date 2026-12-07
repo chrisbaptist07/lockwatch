@@ -1,0 +1,3 @@
+# Sample usernames for use ONLY against self-hosted lab targets
+# (DVWA default admin user shown as an example)
+admin
